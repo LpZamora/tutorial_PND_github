@@ -60,14 +60,24 @@ You should receive a successful authentication message.
 
 **Important:** Use SSH rather than HTTPS when cloning or connecting repositories. This allows Git to authenticate using the SSH key configured above, without requiring you to authenticate separately for each operation.
 
-## 3\. Clone an existing repository
+## 3\. Create or Clone a repository
 
 Navigate to the directory where you want to store the project:
 
 ```bash
-cd /c/Users/YourName/Documents
+cd /c/Users/YourName/Documents/git_code
 ```
 
+### To create a new repository first
+**On GitHub**
+
+1. Click the **+** icon in the top-right corner.
+2. Select **New repository**.
+3. Enter a repository name.
+4. Choose **Public** or **Private**.
+5. Click **Create repository**.
+
+### To clone
 On GitHub:
 
 1. Open the repository you want to clone.
@@ -151,6 +161,7 @@ git push
 
 Your changes should now be visible in the GitHub repository.
 
+
 ### Typical workflow
 
 ```bash
@@ -162,44 +173,9 @@ git commit -m "Describe changes"
 git push
 ```
 
-## 8\. Create a new repository
+### `.gitignore` file
 
-### On GitHub
-
-1. Click the **+** icon in the top-right corner.
-2. Select **New repository**.
-3. Enter a repository name.
-4. Choose **Public** or **Private**.
-5. Click **Create repository**.
-
-For this example, create the repository without initializing it with a README or `.gitignore`.
-
-### On your computer
-
-Create a project directory and navigate into it:
-
-```bash
-mkdir my-project
-cd my-project
-```
-
-Initialize Git:
-
-```bash
-git init
-```
-
-### Create a `.gitignore` file
-
-A `.gitignore` file specifies which files and directories Git should ignore.
-
-Create it:
-
-```bash
-touch .gitignore
-```
-
-Open it in your editor and add the files or directories you want Git to ignore.
+A `.gitignore` file specifies which files and directories Git should ignore. Very important as some files can cause problems (e.g. google drive) and some are too large for github (e.g. .set). Also note that some file format cannot be easily track changed (e.g. docx). These would typically be excluded from the gitignore depending on what you plan to have. When taking notes prefer .txt or .md
 
 Example `.gitignore`:
 
@@ -223,39 +199,15 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.ini
+
+# PND frequent files
+*.set
+*.fdt
+*.bdf
+*.mat
+*.docx
+*.xlsx
 ```
-
-### Connect the local repository to GitHub
-
-On GitHub, open your newly created repository, click **Code**, select the **SSH** tab (not HTTPS), and copy the repository URL.
-
-Connect the local repository:
-
-```bash
-git remote add origin git@github.com:username/my-project.git
-```
-
-Set the default branch to `main`:
-
-```bash
-git branch -M main
-```
-
-Add and commit your files:
-
-```bash
-git add .
-git commit -m "Initial commit"
-```
-
-Push the project to GitHub:
-
-```bash
-git push -u origin main
-```
-
-Your local project is now connected to GitHub.
-
 ## Useful Git commands
 
 | Command | Purpose |
