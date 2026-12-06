@@ -4,17 +4,22 @@ This tutorial for the PND lab covers the basic Git workflow using **Git Bash** o
 
 ## 0\. Download Git from the "Centre logiciel"
 
-![](screenshots/1.png)
+![centre logiciel](screenshots/1.png)
 
 ## 1\. Create a GitHub account
 
 1. Go to [https://github.com](<https://github.com>).
 2. Click **Sign up** and create an account. Use an email address you are comfortable having associated with public commits.
 3. Verify your email address.
+4. send your GitHub handle on Discord so that you get added to the PND private repositories
 
 ## 2\. Connect Git Bash to GitHub
 
-Open `GitBash.exe` (e.g. search for `Git Bash` in the Windows search bar or go to `C:\Program Files\Git`).
+Open `GitBash.exe` (e.g. search for `Git Bash` in the Windows search bar or go to `C:\Program Files\Git`). From now on everything will happen here:
+
+
+![git bash interface](screenshots/2.png)
+
 
 First, configure your Git identity:
 
