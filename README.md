@@ -175,7 +175,9 @@ git push
 
 ### `.gitignore` file
 
-A `.gitignore` file specifies which files and directories Git should ignore. Very important as some files can cause problems (e.g. google drive) and some are too large for github (e.g. .set). Also note that some file format cannot be easily track changed (e.g. docx). These would typically be excluded from the gitignore depending on what you plan to have. When taking notes prefer .txt or .md
+A `.gitignore` file specifies which files and directories Git should ignore. Very important as some files can cause problems (e.g. google drive) and some are too large for github (e.g. .set). Also note that some file format cannot be easily track changed (e.g. docx). These would typically be excluded from the gitignore depending on what you plan to have. When taking notes prefer .txt or .md.
+
+You can also excluse specific folder e.g. `results/`
 
 Example `.gitignore`:
 
@@ -207,6 +209,9 @@ Thumbs.db
 *.mat
 *.docx
 *.xlsx
+
+# Specific folders
+# name_of_the_folder_to_ignore/
 ```
 ## Useful Git commands
 
