@@ -4,7 +4,7 @@ This tutorial for the PND lab covers the basic Git workflow using **Git Bash** o
 
 ## 0\. Download Git from the "Centre logiciel"
 
-\!Git installation screenshot
+![](screenshots/1.png)
 
 ## 1\. Create a GitHub account
 
