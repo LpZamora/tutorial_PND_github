@@ -2,15 +2,40 @@
 
 This tutorial for the PND lab covers the basic Git workflow using **Git Bash** on Windows and **GitHub**.
 
+**What is git useful for?**:
+
+- a complete history of modifications of your code (and the ability to revert changes back to an anterior version. E.g. version you used in a former publication, version before a bug was introduced...)
+- a cloud-based backup of the code you push on Github
+- collaborative coding : obtain up-to-date code from your collaborators. Quickly tracking and validating the changes made by your collaborators
+- work on private repositories, that will only be accessible by invited collaborators
+- open science: sharing your code along a publication
+
+![tracking changes made by yourself or your collaborators](screenshots/3.png)
+
+Here you can for example see the changes author, date, the commit text describing the purpose of the change, the name of the modified files, and the modifications (red = deletion, green = insertion).
+
+**When is git not useful?**:
+
+- if you don't 'commit' and 'push' the changes you make at **every step**, your collaborators won't have updated code to work on, the changes they make in the mean time might not be adapted to the new code you made. Plus your own history of changes will contain too large commits to easily diagnose what introduced a bug for example
+- if you don't 'pull' the changes made by others **every-time** before starting to modify the code, there will likely be conflicts between the collaborative code and your version (if you work on a side project and don't want to take into account the changes made by others for a while, you can create a different 'branch').
+- tracking non code related, voluminous files, such as outputs and input data. To avoid tracking them, either :
+    - 1) have a code that inputs/outputs outside of your local git folder, or
+    - 2) add the inputs/outputs to the '.gitignore', which lists files and directory that will automatically be ignored by git.
+    A **template** is available on this repository. Files listed in '.gtignore' won't be pushed to Github so you should rely on different backup options for them, making option 1) simpler to set-up for files you wish to backup. This way you have two main folders in 'Documents': one for code that is synched with Github, and another that is synched with e.g. OneDrive
+
+Below you can find the installation procedure + a basic workflow for your projects
+
+
+# Installation on PND PCs
 ## 0\. Download Git from the "Centre logiciel"
 
 ![centre logiciel](screenshots/1.png)
 
 ## 1\. Create a GitHub account
 
-1. Go to [https://github.com](<https://github.com>).
-2. Click **Sign up** and create an account. Use an email address you are comfortable having associated with public commits.
-3. Verify your email address.
+1. go to [https://github.com](<https://github.com>)
+2. click **Sign up** and create an account. Use an email address you are comfortable having associated with public commits.
+3. verify your email address
 4. send your GitHub handle on Discord so that you get added to the PND private repositories
 
 ## 2\. Connect Git Bash to GitHub
@@ -21,7 +46,7 @@ Open `GitBash.exe` (e.g. search for `Git Bash` in the Windows search bar or go t
 ![git bash interface](screenshots/2.png)
 
 
-First, configure your Git identity:
+First, configure your Git identity in 'Git bash':
 
 ```bash
 git config --global user.name "Your Name" # Will be public
@@ -32,7 +57,7 @@ git config --global user.email "your_email@example.com" # Your GitHub email
 
 This only needs to be done once per computer and GitHub account.
 
-Generate an SSH key:
+Generate an SSH key in 'Git bash':
 
 ```bash
 ssh-keygen -t ed25519 -C "your_email@example.com" # Same email
@@ -40,7 +65,7 @@ ssh-keygen -t ed25519 -C "your_email@example.com" # Same email
 
 Press Enter to accept the default file location. You can optionally set a passphrase.
 
-Display your public key:
+Display your public key in 'Git bash':
 
 ```bash
 cat ~/.ssh/id_ed25519.pub
@@ -50,7 +75,7 @@ cat ~/.ssh/id_ed25519.pub
 2. On GitHub, go to **Settings → SSH and GPG keys**.
 3. Click **New SSH key**, paste the key and save.
 
-Test the connection:
+Test the connection in 'Git bash':
 
 ```bash
 ssh -T git@github.com
@@ -60,72 +85,96 @@ You should receive a successful authentication message.
 
 **Important:** Use SSH rather than HTTPS when cloning or connecting repositories. This allows Git to authenticate using the SSH key configured above, without requiring you to authenticate separately for each operation.
 
-## 3\. Create or Clone a repository
+# Basic workflow
+## 1. Create/clone a repository for a new project
 
-Navigate to the directory where you want to store the project:
-
-```bash
-cd /c/Users/YourName/Documents/git_code
-```
+The idea is to make a dedicated repository for each of your projects. Two scenarios are possible, either you create a new repository yourself at the start of the project and invite your collaborators on it, or you 'clone' the repository that one of your collaborators made for the project.
 
 ### To create a new repository first
+If you create the repository yourself, follow this section. Otherwise directly skip to the clone section.
+
 **On GitHub**
 
 1. Click the **+** icon in the top-right corner.
 2. Select **New repository**.
 3. Enter a repository name.
 4. Choose **Public** or **Private**.
-5. Click **Create repository**.
+5. Select a License
+6. Click **Create repository**
+7. Invite collaborators in the repository settings
+
+At this point your repository only exists on the Github cloud, but not on your local storage. To create the synched local version you will work on, follow the steps described in the **Clone** section just below.
 
 ### To clone
-On GitHub:
+**On GitHub**:
 
-1. Open the repository you want to clone.
-2. Click the green **Code** button.
-3. Select the **SSH** tab (not HTTPS).
-4. Copy the repository URL.
+1. Open the repository you want to clone
+2. Click the green **Code** button
+3. Select the **SSH** tab (not HTTPS)
+4. Copy the repository URL
+
+**On Git bash**:
+
+First, navigate to the directory where you want to store the project in 'Git bash':
+
+```bash
+cd /c/Users/**YourName**/Documents/**git_code**
+```
 
 Clone the repository:
 
 ```bash
-git clone git@github.com:username/repository.git
+git clone **paste SSH**
 ```
 
-Enter the project directory:
+At this point, you should find the Github folder on your local storage ('/c/Users/**YourName**/Documents/**git_code**')
+
+## 2. Work on an existing repository
+
+### a. Pull before you code:
+**In Git bash**:
+
+- **Navigate to the git folder**
 
 ```bash
-cd repository
+cd /c/Users/**YourName**/Documents/**git_code**/**repository_name**
 ```
 
-## 4\. Pull the latest changes
-
-Before modifying files, make sure your local repository is up to date:
+- **'Pull' the latest changes of your collaborators**
 
 ```bash
 git pull
 ```
 
-This downloads and integrates the latest changes from the remote repository.
+This downloads and integrates the latest changes from the remote Github repository. If you want to have a quick peak at them before pulling, click the 'commits' button on the Github website repository.
 
-## 5\. Make a change
+### b. Code
 
-Open the project files using your preferred editor and make a modification.
+Use the software you usually use, e.g. Matlab, to work
 
-Check the repository status:
+### c. Commit every-time you reach a goal to keep a comprehensive history
+
+To easily and nicely organize your code history, the best is to make a commit every-time you finish a task, this way your commits will be grouped functionally.
+
+**Note**: commits are local, your collaborators won't see them until you 'push'
+
+**In Git bash**:
+
+- **Review all the changes you made:**
+
+List all the modified, deleted and new/untracked files:
 
 ```bash
 git status
 ```
-
-This displays modified, deleted and untracked files.
-
-To see the actual changes:
+Inspect the changes made to each file:
 
 ```bash
-git diff
+git diff **file name**
+# Press 'q' to exit the diff view
 ```
 
-## 6\. Add and commit changes
+- **Add changes**
 
 Add the modified files to the staging area:
 
@@ -133,11 +182,13 @@ Add the modified files to the staging area:
 git add .
 ```
 
-Alternatively, add a specific file:
+Alternatively, add specific files file by file:
 
 ```bash
-git add filename.m
+git add **filename**
 ```
+
+- **Commit changes**
 
 Check the staging status:
 
@@ -148,10 +199,10 @@ git status
 Commit the changes with a descriptive message:
 
 ```bash
-git commit -m "Describe the changes made"
+git commit -m "**Describe the changes made**"
 ```
 
-## 7\. Push changes to GitHub
+### d. Push your commits to Github regularly to keep your collaborators updated and backup your code
 
 Upload your local commit to GitHub:
 
@@ -162,69 +213,11 @@ git push
 Your changes should now be visible in the GitHub repository.
 
 
-### Typical workflow
-
-```bash
-git pull
-# Make changes
-git status
-git add .
-git commit -m "Describe changes"
-git push
-```
-
-### `.gitignore` file
-
-A `.gitignore` file specifies which files and directories Git should ignore. Very important as some files can cause problems (e.g. google drive) and some are too large for github (e.g. .set). Also note that some file format cannot be easily track changed (e.g. docx). These would typically be excluded from the gitignore depending on what you plan to have. When taking notes prefer .txt or .md.
-
-You can also excluse specific folder e.g. `results/`
-
-Example `.gitignore`:
-
-```gitignore
-# Python
-__pycache__/
-*.pyc
-.venv/
-
-# MATLAB
-*.avs
-*.mat
-
-# Environment variables
-.env
-
-# IDE
-.vscode/
-
-# System files
-.DS_Store
-Thumbs.db
-*.ini
-
-# PND frequent files
-*.set
-*.fdt
-*.bdf
-*.mat
-*.docx
-*.xlsx
-
-# Specific folders
-# name_of_the_folder_to_ignore/
-```
-## Useful Git commands
+### Other useful Git bash commands
 
 | Command | Purpose |
 | --- | --- |
-| `git status` | Check repository status |
-| `git diff` | View unstaged changes |
-| `git pull` | Download and integrate remote changes |
-| `git add .` | Stage all changes |
-| `git commit -m "message"` | Commit staged changes |
-| `git push` | Upload commits to GitHub |
 | `git log --oneline` | View commit history |
 | `git branch` | List local branches |
 | `git remote -v` | Display remote repository URLs |
 
-**Important:** Always run `git pull` before starting work to reduce the risk of conflicts with changes made by other contributors. Always select **SSH** rather than **HTTPS** when copying repository URLs from GitHub.
