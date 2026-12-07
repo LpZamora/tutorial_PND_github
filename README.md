@@ -222,4 +222,4 @@ Your changes should now be visible in the GitHub repository.
 | `git log --oneline` | View commit history |
 | `git branch` | List local branches |
 | `git remote -v` | Display remote repository URLs |
-
+|`git reset HEAD~1` | Cancel the last `add`+`commit` |
