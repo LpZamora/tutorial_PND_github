@@ -152,6 +152,8 @@ This downloads and integrates the latest changes from the remote Github reposito
 
 Use the software you usually use, e.g. Matlab, to work
 
+**If they don't already exist**, create a `readme.md` and a `.gitignore` in the folder of the repository. You can adapt the `.gitignore` template provided here.
+
 ### c. Commit every-time you reach a goal to keep a comprehensive history
 
 To easily and nicely organize your code history, the best is to make a commit every-time you finish a task, this way your commits will be grouped functionally.
