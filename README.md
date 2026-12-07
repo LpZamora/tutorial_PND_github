@@ -16,12 +16,12 @@ Here you can for example see the changes author, date, the commit text describin
 
 **When is git not useful?**:
 
-- if you don't 'commit' and 'push' the changes you make at **every step**, your collaborators won't have updated code to work on, the changes they make in the mean time might not be adapted to the new code you made. Plus your own history of changes will contain too large commits to easily diagnose what introduced a bug for example
-- if you don't 'pull' the changes made by others **every-time** before starting to modify the code, there will likely be conflicts between the collaborative code and your version (if you work on a side project and don't want to take into account the changes made by others for a while, you can create a different 'branch').
+- if you don't `commit` and `push` the changes you make at **every step**, your collaborators won't have updated code to work on, the changes they make in the mean time might not be adapted to the new code you made. Plus your own history of changes will contain too large commits to easily diagnose what introduced a bug for example
+- if you don't `pull` the changes made by others **every-time** before starting to modify the code, there will likely be conflicts between the collaborative code and your version (if you work on a side project and don't want to take into account the changes made by others for a while, you can create a different `branch`).
 - tracking non code related, voluminous files, such as outputs and input data. To avoid tracking them, either :
     - 1) have a code that inputs/outputs outside of your local git folder, or
-    - 2) add the inputs/outputs to the '.gitignore', which lists files and directory that will automatically be ignored by git.
-    A **template** is available on this repository. Files listed in '.gtignore' won't be pushed to Github so you should rely on different backup options for them, making option 1) simpler to set-up for files you wish to backup. This way you have two main folders in 'Documents': one for code that is synched with Github, and another that is synched with e.g. OneDrive
+    - 2) add the inputs/outputs to the `.gitignore`, which lists files and directory that will automatically be ignored by git.
+    A **template** is available on this repository. Files listed in `.gtignore` won't be pushed to Github so you should rely on different backup options for them, making option 1) simpler to set-up for files you wish to backup. This way you have two main folders in `Documents`: one for code that is synched with Github, and another that is synched with e.g. OneDrive
 
 Below you can find the installation procedure + a basic workflow for your projects
 
@@ -46,7 +46,7 @@ Open `GitBash.exe` (e.g. search for `Git Bash` in the Windows search bar or go t
 ![git bash interface](screenshots/2.png)
 
 
-First, configure your Git identity in 'Git bash':
+First, configure your Git identity in `Git bash`:
 
 ```bash
 git config --global user.name "Your Name" # Will be public
@@ -57,7 +57,7 @@ git config --global user.email "your_email@example.com" # Your GitHub email
 
 This only needs to be done once per computer and GitHub account.
 
-Generate an SSH key in 'Git bash':
+Generate an SSH key in `Git bash`:
 
 ```bash
 ssh-keygen -t ed25519 -C "your_email@example.com" # Same email
@@ -65,7 +65,7 @@ ssh-keygen -t ed25519 -C "your_email@example.com" # Same email
 
 Press Enter to accept the default file location. You can optionally set a passphrase.
 
-Display your public key in 'Git bash':
+Display your public key in `Git bash`:
 
 ```bash
 cat ~/.ssh/id_ed25519.pub
@@ -75,7 +75,7 @@ cat ~/.ssh/id_ed25519.pub
 2. On GitHub, go to **Settings → SSH and GPG keys**.
 3. Click **New SSH key**, paste the key and save.
 
-Test the connection in 'Git bash':
+Test the connection in `Git bash`:
 
 ```bash
 ssh -T git@github.com
@@ -88,7 +88,7 @@ You should receive a successful authentication message.
 # Basic workflow
 ## 1. Create/clone a repository for a new project
 
-The idea is to make a dedicated repository for each of your projects. Two scenarios are possible, either you create a new repository yourself at the start of the project and invite your collaborators on it, or you 'clone' the repository that one of your collaborators made for the project.
+The idea is to make a dedicated repository for each of your projects. Two scenarios are possible, either you create a new repository yourself at the start of the project and invite your collaborators on it, or you `clone` the repository that one of your collaborators made for the project.
 
 ### To create a new repository first
 If you create the repository yourself, follow this section. Otherwise directly skip to the clone section.
@@ -115,7 +115,7 @@ At this point your repository only exists on the Github cloud, but not on your l
 
 **On Git bash**:
 
-First, navigate to the directory where you want to store the project in 'Git bash':
+First, navigate to the directory where you want to store the project in `Git bash`:
 
 ```bash
 cd /c/Users/**YourName**/Documents/**git_code**
@@ -127,7 +127,7 @@ Clone the repository:
 git clone **paste SSH**
 ```
 
-At this point, you should find the Github folder on your local storage ('/c/Users/**YourName**/Documents/**git_code**')
+At this point, you should find the Github folder on your local storage (`/c/Users/**YourName**/Documents/**git_code**`)
 
 ## 2. Work on an existing repository
 
@@ -140,13 +140,13 @@ At this point, you should find the Github folder on your local storage ('/c/User
 cd /c/Users/**YourName**/Documents/**git_code**/**repository_name**
 ```
 
-- **'Pull' the latest changes of your collaborators**
+- **`Pull` the latest changes of your collaborators**
 
 ```bash
 git pull
 ```
 
-This downloads and integrates the latest changes from the remote Github repository. If you want to have a quick peak at them before pulling, click the 'commits' button on the Github website repository.
+This downloads and integrates the latest changes from the remote Github repository. If you want to have a quick peak at them before pulling, click the `commits` button on the Github website repository.
 
 ### b. Code
 
@@ -156,7 +156,7 @@ Use the software you usually use, e.g. Matlab, to work
 
 To easily and nicely organize your code history, the best is to make a commit every-time you finish a task, this way your commits will be grouped functionally.
 
-**Note**: commits are local, your collaborators won't see them until you 'push'
+**Note**: commits are local, your collaborators won't see them until you `push`
 
 **In Git bash**:
 
@@ -171,7 +171,7 @@ Inspect the changes made to each file:
 
 ```bash
 git diff **file name**
-# Press 'q' to exit the diff view
+# Press `q` to exit the diff view
 ```
 
 - **Add changes**
